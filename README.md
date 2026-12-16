@@ -1,7 +1,7 @@
 # CMSC133FinalProject
 Helps students organize their schedule and stay on top of tasks.
  Student Study Plan
-
+ 
  ## Overview
 
 For my final project, I created a Student Study Planner that helps students organize their assignments and exams. Users can add, view, edit, delete, and complete tasks, check which tasks are overdue, track their progress, and save or load their tasks from a text file.
