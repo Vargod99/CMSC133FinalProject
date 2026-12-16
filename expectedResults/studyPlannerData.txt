@@ -1,5 +1,0 @@
-Assignment;Project 5;CMSC131;12/17/2026;1;false;100
-Exam;Final Exam;MATH140;12/19/2026;2;false;ESJ 0202
-Assignment;Lab 9;CMSC131;12/12/2026;3;true;20
-Exam;Midterm 2;ENGL101;12/10/2026;1;false;TWS 1100
-Assignment;Essay Draft;ENGL101;12/22/2026;2;false;50
