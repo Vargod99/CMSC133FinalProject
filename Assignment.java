@@ -3,8 +3,6 @@ package studyplanner;
 /**
  * An assignment. It is a Task that also has points.
  *
- * @author Varun Pannala
- *
  */
 public class Assignment extends Task
 {
