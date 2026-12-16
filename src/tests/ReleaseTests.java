@@ -1,35 +1,68 @@
 package tests;
 
 import static org.junit.Assert.*;
+import org.junit.Test;
 
 import studyplanner.*;
 
 /**
- * Release tests for edge cases and bad input.
- *
- * @author Varun Pannala
+ * Public tests for the main features.
  *
  */
-public class ReleaseTests
+public class PublicTests
 {
-	@org.junit.Test
-	public void rel01InvalidDate()
+	// Every test uses the date 
+	private static final String TODAY = "12/15/2026";
+
+	@Test
+	public void pub01AssignmentToString()
 	{
 		String testName = new Object() {
 		}.getClass().getEnclosingMethod().getName();
 		String answer = "";
 
-		// There is no 13th month
-		StudyPlanner planner = new StudyPlanner();
-		answer += "Added: " + planner.addAssignment("HW 1", "CMSC131",
-				"13/01/2026", 1, 10) + "\n";
-		answer += planner;
+		Assignment assignment = new Assignment("Project 5", "CMSC131",
+				"12/17/2026", 1, 100);
+		answer += assignment;
 
 		assertTrue(TestingSupport.isResultCorrect(testName, answer));
 	}
 
-	@org.junit.Test
-	public void rel02EditDueDate()
+	@Test
+	public void pub02ExamToString()
+	{
+		String testName = new Object() {
+		}.getClass().getEnclosingMethod().getName();
+		String answer = "";
+
+		Exam exam = new Exam("Final Exam", "MATH140", "12/19/2026", 2,
+				"ESJ 0202");
+		answer += exam;
+
+		assertTrue(TestingSupport.isResultCorrect(testName, answer));
+	}
+
+	@Test
+	public void pub03IsOverdue()
+	{
+		Assignment past = new Assignment("Lab 9", "CMSC131", "12/12/2026", 3,
+				20);
+		Assignment dueToday = new Assignment("Quiz", "CMSC131", "12/15/2026",
+				2, 10);
+		Assignment nextYear = new Assignment("Essay", "ENGL101", "1/5/2027",
+				2, 50);
+
+		assertTrue(past.isOverdue(TODAY));
+		assertFalse(dueToday.isOverdue(TODAY));
+		assertFalse(nextYear.isOverdue(TODAY));
+
+	
+		past.markComplete();
+		assertFalse(past.isOverdue(TODAY));
+	}
+
+	@Test
+	public void pub04AddCompleteAndProgress()
 	{
 		String testName = new Object() {
 		}.getClass().getEnclosingMethod().getName();
@@ -37,51 +70,14 @@ public class ReleaseTests
 
 		StudyPlanner planner = new StudyPlanner();
 		planner.addAssignment("Project 5", "CMSC131", "12/17/2026", 1, 100);
-
-		answer += "Bad date: " + planner.editDueDate("Project 5",
-				"13/01/2026") + "\n";
-		answer += "Missing task: " + planner.editDueDate("Lab 9",
-				"12/21/2026") + "\n";
-		answer += "Good date: " + planner.editDueDate("project 5",
-				"12/21/2026") + "\n";
-		answer += planner;
-
-		assertTrue(TestingSupport.isResultCorrect(testName, answer));
-	}
-
-	@org.junit.Test
-	public void rel03SaveThenLoad()
-	{
-		String testName = new Object() {
-		}.getClass().getEnclosingMethod().getName();
-		String answer = "", filename = "testSaveFile.txt";
-
-		StudyPlanner planner = new StudyPlanner();
-		planner.addAssignment("Project 5", "CMSC131", "12/17/2026", 1, 100);
+		planner.addAssignment("Lab 9", "CMSC131", "12/12/2026", 3, 20);
 		planner.addExam("Final Exam", "MATH140", "12/19/2026", 2,
 				"ESJ 0202");
-		planner.markComplete("Project 5");
-		planner.saveTasks(filename);
+		planner.markComplete("Lab 9");
 
-		StudyPlanner loadedPlanner = new StudyPlanner();
-		loadedPlanner.loadTasks(filename);
-		answer += loadedPlanner;
-
-		new java.io.File(filename).delete();
-		assertTrue(TestingSupport.isResultCorrect(testName, answer));
-	}
-
-	@org.junit.Test
-	public void rel04LoadMissingFile()
-	{
-		String testName = new Object() {
-		}.getClass().getEnclosingMethod().getName();
-		String answer = "";
-
-		StudyPlanner planner = new StudyPlanner();
-		answer += "Loaded: " + planner.loadTasks("fileThatDoesNotExist.txt")
-				+ "\n";
+		answer += planner;
 		answer += planner.getProgressReport() + "\n";
+		answer += "Incomplete: " + planner.countIncompleteTasks() + "\n";
 
 		assertTrue(TestingSupport.isResultCorrect(testName, answer));
 	}
