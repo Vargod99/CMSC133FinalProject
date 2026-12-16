@@ -1,21 +1,20 @@
 package tests;
 
 import static org.junit.Assert.*;
+import org.junit.Test;
 
 import studyplanner.*;
 
 /**
  * Public tests for the main features.
  *
- * @author Varun Pannala
- *
  */
 public class PublicTests
 {
-	// Every test uses the same "today" so results never change
+	// Every test uses the date 
 	private static final String TODAY = "12/15/2026";
 
-	@org.junit.Test
+	@Test
 	public void pub01AssignmentToString()
 	{
 		String testName = new Object() {
@@ -29,7 +28,7 @@ public class PublicTests
 		assertTrue(TestingSupport.isResultCorrect(testName, answer));
 	}
 
-	@org.junit.Test
+	@Test
 	public void pub02ExamToString()
 	{
 		String testName = new Object() {
@@ -43,7 +42,7 @@ public class PublicTests
 		assertTrue(TestingSupport.isResultCorrect(testName, answer));
 	}
 
-	@org.junit.Test
+	@Test
 	public void pub03IsOverdue()
 	{
 		Assignment past = new Assignment("Lab 9", "CMSC131", "12/12/2026", 3,
@@ -57,12 +56,12 @@ public class PublicTests
 		assertFalse(dueToday.isOverdue(TODAY));
 		assertFalse(nextYear.isOverdue(TODAY));
 
-		// A completed task is never overdue
+	
 		past.markComplete();
 		assertFalse(past.isOverdue(TODAY));
 	}
 
-	@org.junit.Test
+	@Test
 	public void pub04AddCompleteAndProgress()
 	{
 		String testName = new Object() {
