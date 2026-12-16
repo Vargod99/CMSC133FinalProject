@@ -6,16 +6,14 @@ import java.util.Scanner;
 
 /**
  * Compares a test's output with its file in the expectedResults folder.
- *
- * @author Varun Pannala
- *
+ * 
  */
 public class TestingSupport
 {
-	// Folder with the expected output of each test
+	//Folder with the expected output of each test
 	private static final String RESULTS_FOLDER = "expectedResults/";
 
-	// Returns true if the result matches the expected file
+	//Returns true if the result matches the expected file
 	public static boolean isResultCorrect(String testName, String result)
 	{
 		String expected = readFile(RESULTS_FOLDER + testName + ".txt");
@@ -32,7 +30,7 @@ public class TestingSupport
 		return correct;
 	}
 
-	// Returns the text in a file
+	//Returns the text in a file
 	private static String readFile(String filename)
 	{
 		String text = "";
