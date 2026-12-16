@@ -1,0 +1,5 @@
+[Assignment] Project 5 (CMSC131) - Due: 12/17/2026, Priority: 1, Incomplete, Points: 100
+[Assignment] Lab 9 (CMSC131) - Due: 12/12/2026, Priority: 3, Complete, Points: 20
+[Exam] Final Exam (MATH140) - Due: 12/19/2026, Priority: 2, Incomplete, Location: ESJ 0202
+Completed 1 of 3 tasks (33%), 2 remaining
+Incomplete: 2
