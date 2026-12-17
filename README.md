@@ -1,4 +1,4 @@
-# Student Study Planner
+# Student Study Planner 
 Helps students organize their schedule and stay on top of tasks.
  Student Study Plan
  
